@@ -5,25 +5,32 @@ import './App.css'
 
 function App() {
   const [clientes, setClientes] = useState([]);
+  const [editando, setEditando] = useState(null);
+
+ const obtenerClientes = async () => {
+    const res = await fetch("http://127.0.0.1:8000/clientes");
+    const data = await res.json();
+    setClientes(data);
+  };
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/clientes")
-      .then(res => res.json())
-      .then(data => setClientes(data));
+    obtenerClientes();
   }, []);
 
   return (
-    
-    <div>
-      <div className="bg-stone-950 p-6 max-w-2x1 mx-auto">
-        <h1 className="text-2xl font-bold mb-4 bg-zinc-800 text-white rounded-lg ">Gestión de Clientes</h1>
-        <ClienteForm setClientes={setClientes} />
-        <ClienteList clientes={clientes} setClientes={setClientes} />
-      </div>   
+    <div className="max-w-lg mx-auto p-4">
+      <h1 className="text-2xl font-bold mb-4">Gestión de Clientes</h1>
+      <ClienteForm
+        setClientes={setClientes}
+        editando={editando}
+        setEditando={setEditando}
+      />
+      <ClienteList
+        clientes={clientes}
+        setClientes={setClientes}
+        setEditando={setEditando}
+      />
     </div>
-
-
   );
-
 }
 export default App;
